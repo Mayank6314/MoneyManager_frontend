@@ -1,0 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #6366f1;
+    --color-primary-dark: #4f46e5;
+}
+
+:root {
+    --primary: #4f46e5;
+    --primary-dark: #b846e5;
+}
+
+/* Add this for btn-primary */
+@layer components {
+    .btn-primary {
+        @apply bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors;
+    }
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background-color: #fcfbfc;
+    overflow-x: hidden;
+}
