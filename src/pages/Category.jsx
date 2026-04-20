@@ -1,6 +1,10 @@
+import Dashboard from "../components/Dashboard";
+
 const Category = () =>{
     return (
-        <div>Category</div>
+        <Dashboard>
+            This is Category page
+        </Dashboard>
     )
 }
 export default Category;
