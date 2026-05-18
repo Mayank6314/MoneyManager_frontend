@@ -36,7 +36,7 @@ export const AppContextProvider = ({ children }) => {
     useEffect(() => {
         const token = localStorage.getItem("token");
         if (token) {
-            axiosConfig.get(API_ENDPOINTS.GET_USER)
+            axiosConfig.get(API_ENDPOINTS.GET_USER_INFO)
                 .then(res => setUser(res.data.user))
                 .catch(() => localStorage.removeItem("token"));
         }

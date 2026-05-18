@@ -16,10 +16,14 @@
     .btn-primary {
         @apply bg-primary text-white rounded-lg hover:bg-primary-dark transition-colors;
     }
+
+    .add-btn {
+        @apply bg-green-200 text-green-900 text-sm font-semibold px-4 py-2 rounded-lg flex items-center gap-1 hover:bg-green-300 transition-colors cursor-default;
+    }
 }
 
 body {
     font-family: 'Outfit', sans-serif;
-    background-color: #fcfbfc;
+    background-color: #f4ecf4;
     overflow-x: hidden;
 }

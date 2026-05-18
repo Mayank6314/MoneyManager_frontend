@@ -14,6 +14,7 @@ const App = () => {
          <Toaster />
          <BrowserRouter>
             <Routes>
+               <Route path="/" element={<Root />}></Route>
                <Route path="/" element={<Navigate to="/login" />} />
                <Route path="/dashboard" element={<Home />}></Route>
                <Route path="/income" element={<Income />}></Route>
@@ -26,6 +27,15 @@ const App = () => {
          </BrowserRouter>
       </>
 
+   )
+}
+
+const Root = () => {
+   const isAuthenticated = !!localStorage.getItem("token");
+   return isAuthenticated ? (
+      <Navigate to="/dashboard" />
+   ) : (
+      <Navigate to="login" />
    )
 }
 

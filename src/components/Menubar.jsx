@@ -1,4 +1,4 @@
-import { useContext, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import { AppContext } from "../context/AppContext.jsx";
 import { useNavigate } from "react-router-dom";
 import { X, Menu, User, LogOut } from "lucide-react";
@@ -18,6 +18,22 @@ const Menubar = () => {
         setShowDropdown(false);
         navigate("/login");
     }
+
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if(dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setShowDropdown(false);
+            }
+        };
+
+        if(showDropdown){
+            document.addEventListener("mousedown", handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside)
+        }
+    }, [showDropdown]);
 
 
     return (
@@ -60,10 +76,15 @@ const Menubar = () => {
                                 <div className="flex-1 min-w-0">
                                     <p className="text-sm font-medium text-gray-800 truncate">
                                         {user?.fullName}
+                                        {/* {user.fullName} */}
                                     </p>
                                     {/* <h5 className="text-gray-950 font-medium leading-6">{user?.fullName || ""}</h5> */}
+                                    {/* <h5 className="text-gray-950 font-medium leading-6">{user.fullName || ""}</h5> */}
 
-                                    <p className="text-xs text-gray-500 truncate">{user?.email}</p>
+
+                                    {/* <p className="text-xs text-gray-500 truncate">{user?.email}</p> */}
+                                    <p className="text-xs text-gray-500 truncate">{user.email}</p>
+
                                 </div>
                             </div>
                         </div>
@@ -85,8 +106,8 @@ const Menubar = () => {
 
             {/* Moblie side menu */}
             {openSideMenu && (
-                <div className="fixed left-0 right-0 bg-white border-b border-gray-200 lg:hidden z-20 top-[73px]">
-                    <Sidebar />
+                <div className="fixed left-0 right-0 bg-white border-b border-gray-200 lg:hidden z-20 top-73px">
+                    <Sidebar activeMenu = {activeMenu} />
                 </div>
             )}
 

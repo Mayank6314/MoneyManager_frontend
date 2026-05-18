@@ -1,8 +1,10 @@
 import Dashboard from "../components/Dashboard";
+import { useUser } from "../hooks/useUser";
 
 const Expense = () =>{
+    useUser();
     return (
-        <Dashboard>
+        <Dashboard activeMenu="Expense">
             This is a Expense page.
         </Dashboard>
     )
